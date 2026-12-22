@@ -1,0 +1,22 @@
+<section class="donut-card">
+  <h2 class="donut-card__title">Revenue by Category</h2>
+
+  <div class="donut-card__chart">
+    <apx-chart
+      [series]="series"
+      [labels]="labels"
+      [colors]="colors"
+      [chart]="chart"
+      [plotOptions]="plotOptions"
+      [stroke]="stroke"
+      [dataLabels]="dataLabels"
+      [legend]="legend"
+      [tooltip]="tooltip"></apx-chart>
+  </div>
+
+  <ul class="donut-card__legend">
+    <li *ngFor="let label of labels; let i = index">
+      <span class="dot" [style.background]="colors[i]"></span>{{ label }}
+    </li>
+  </ul>
+</section>

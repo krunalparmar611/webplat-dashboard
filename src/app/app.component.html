@@ -1,0 +1,16 @@
+<div class="app-shell" [class.sidebar-collapsed]="(sidebarOpen$ | async) === false">
+  <app-sidebar
+    [open]="(sidebarOpen$ | async) ?? true"
+    [primaryNav]="primaryNav"
+    [secondaryNav]="secondaryNav"
+    [darkMode]="(darkMode$ | async) ?? false"
+    (toggle)="toggleSidebar()"
+    (darkModeChange)="setDarkMode($event)"></app-sidebar>
+
+  <main class="app-main">
+    <div class="app-main__inner">
+      <app-header title="Dashboard" (menuToggle)="toggleSidebar()"></app-header>
+      <app-dashboard-page></app-dashboard-page>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,28 @@
+@use 'variables' as *;
+
+@mixin card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: $radius-card;
+  transition: transform $transition, box-shadow $transition, border-color $transition;
+}
+
+@mixin card-hover {
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(80, 49, 203, 0.12);
+    border-color: rgba(80, 49, 203, 0.25);
+  }
+}
+
+@mixin media-down($bp) {
+  @media (max-width: #{$bp - 0.02px}) {
+    @content;
+  }
+}
+
+@mixin media-up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}

@@ -1,0 +1,38 @@
+<section class="report-card">
+  <header class="report-card__head">
+    <h2 class="report-card__title">Transaction Report</h2>
+    <i class="pi pi-arrow-up-right"></i>
+  </header>
+
+  <div class="table-responsive">
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of transactions; trackBy: trackByName">
+          <td>
+            <div class="person">
+              <span class="avatar">{{ t.avatar }}</span>
+              {{ t.name }}
+            </div>
+          </td>
+          <td>{{ t.date | date: 'MMM d, y' }}</td>
+          <td>{{ t.amount | currency: 'USD':'symbol':'1.2-2' }}</td>
+          <td><span class="badge-status" [ngClass]="badgeClass(t.status)">{{ t.status }}</span></td>
+        </tr>
+        <tr *ngIf="!transactions?.length" class="empty">
+          <td colspan="4">
+            <i class="pi pi-inbox"></i>
+            No transactions match the selected filters.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

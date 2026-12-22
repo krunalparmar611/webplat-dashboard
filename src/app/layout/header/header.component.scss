@@ -1,0 +1,91 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__burger {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    transition: background-color $transition, color $transition;
+
+    &:hover {
+      background: $primary-btn;
+      color: $white;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  &__search {
+    position: relative;
+    flex: 0 1 476px;
+    min-width: 220px;
+
+    input {
+      width: 100%;
+      height: 50px;
+      padding: 12px 52px 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: var(--search-bg);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color $transition, box-shadow $transition, background-color $transition;
+
+      &::placeholder {
+        color: rgba(29, 28, 62, 0.45);
+      }
+
+      &:focus {
+        border-color: rgba($primary-btn, 0.5);
+        box-shadow: 0 0 0 4px rgba($primary-btn, 0.1);
+        background: var(--surface);
+      }
+    }
+
+    button {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+  }
+
+  @include media-down($bp-md) {
+    &__title {
+      font-size: 26px;
+    }
+
+    &__search {
+      flex: 1 1 100%;
+    }
+  }
+}

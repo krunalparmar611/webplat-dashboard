@@ -1,0 +1,110 @@
+@use 'sass:map';
+@use 'sass:list';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.stat-card {
+  @include card;
+  @include card-hover;
+  height: 100%;
+  min-height: 159px;
+  padding: 19px 18px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    transition: transform 0.4s $ease;
+
+    @each $name, $pair in $tones {
+      &.tone-#{$name} {
+        background: list.nth($pair, 1);
+        color: list.nth($pair, 2);
+      }
+    }
+  }
+
+  &:hover &__icon {
+    transform: rotate(-10deg) scale(1.08);
+  }
+
+  &__more {
+    margin-top: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    padding: 0 4px;
+    border-radius: 6px;
+
+    &:hover {
+      background: var(--surface-muted);
+    }
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  &__title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-title);
+  }
+
+  &__value {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  &__badge {
+    flex: 0 0 auto;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    &.up {
+      background: $success-bg;
+      color: $success;
+    }
+
+    &.down {
+      background: $danger-bg;
+      color: $danger;
+    }
+  }
+
+  @include media-down($bp-xl) {
+    &__value {
+      font-size: 22px;
+    }
+  }
+}

@@ -1,0 +1,76 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.filter-bar {
+  --bs-gutter-x: 17px;
+}
+
+.date-field {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-left: 14px;
+  border: 1px solid var(--input-border);
+  border-radius: $radius-input;
+  background: var(--surface);
+  transition: border-color $transition;
+
+  &:focus-within,
+  &:hover {
+    border-color: $primary-btn;
+  }
+
+  label {
+    flex: 0 0 auto;
+    margin: 0 8px 0 0;
+    font-size: 15px;
+    color: #202224;
+  }
+
+  ::ng-deep .p-calendar {
+    flex: 1 1 auto;
+  }
+}
+
+:host-context(body.theme-dark) .date-field label {
+  color: var(--text);
+}
+
+.btn-search {
+  height: 40px;
+  min-width: 114px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: $radius-input;
+  background: $primary-btn;
+  color: $white;
+  font-size: 17px;
+  font-weight: 600;
+  transition: background-color $transition, transform 0.2s $ease, box-shadow $transition;
+
+  &:hover {
+    background: $primary;
+    box-shadow: 0 6px 16px rgba($primary-btn, 0.35);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.btn-reset {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid var(--input-border);
+  border-radius: $radius-input;
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: color $transition, border-color $transition, transform 0.3s $ease;
+
+  &:hover {
+    color: $primary-btn;
+    border-color: $primary-btn;
+    transform: rotate(-90deg);
+  }
+}

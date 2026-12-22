@@ -1,0 +1,154 @@
+@use 'styles/variables' as *;
+
+// ------------------------------------------------------------------
+// Theme variables (light / dark)
+// ------------------------------------------------------------------
+:root {
+  --app-bg: #{$lavender-bg};
+  --surface: #{$white};
+  --surface-muted: #{$menu-item-bg};
+  --search-bg: #{$search-bg};
+  --border: #{$border};
+  --input-border: #{$input-border};
+  --text: #{$text-dark};
+  --text-title: #{$text-title};
+  --text-muted: #{$text-muted};
+  --text-input: #{$text-input};
+  --row-stripe: #{$row-stripe};
+  --primary: #{$primary};
+  --primary-btn: #{$primary-btn};
+}
+
+body.theme-dark {
+  --app-bg: #16142a;
+  --surface: #211f38;
+  --surface-muted: #2a2845;
+  --search-bg: #2a2845;
+  --border: #36335a;
+  --input-border: #3d3a63;
+  --text: #ecebf5;
+  --text-title: #ecebf5;
+  --text-muted: #a3a1bd;
+  --text-input: #d8d6ef;
+  --row-stripe: #2a2845;
+  --primary: #a996ff;
+}
+
+// ------------------------------------------------------------------
+// Base
+// ------------------------------------------------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-primary;
+  color: var(--text);
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color $transition, color $transition;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-primary;
+  color: var(--text);
+}
+
+// ------------------------------------------------------------------
+// PrimeNG overrides — match the Figma input style
+// ------------------------------------------------------------------
+.p-component {
+  font-family: $font-primary;
+}
+
+.filter-control {
+  .p-calendar,
+  .p-dropdown {
+    width: 100%;
+  }
+
+  .p-dropdown,
+  .p-calendar .p-inputtext {
+    height: 40px;
+    border-radius: $radius-input;
+    border: 1px solid var(--input-border);
+    background: var(--surface);
+    box-shadow: none;
+  }
+
+  .p-calendar .p-inputtext {
+    border: 0;
+    background: transparent;
+    padding: 0 4px;
+    font-size: 15px;
+    color: var(--text-input);
+    height: 38px;
+    padding-top: 12px;
+  }
+
+  .p-dropdown {
+    align-items: center;
+
+    .p-dropdown-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-input);
+      padding: 0 14px;
+      line-height: 38px;
+
+      &.p-placeholder {
+        color: $placeholder;
+      }
+    }
+
+    .p-dropdown-trigger {
+      color: var(--text);
+    }
+
+    &:not(.p-disabled):hover,
+    &:not(.p-disabled).p-focus {
+      border-color: $primary-btn;
+    }
+  }
+
+  .p-datepicker-trigger.p-button {
+    background: transparent;
+    border: 0;
+    color: var(--text);
+    width: 32px;
+
+    &:enabled:hover {
+      background: transparent;
+      color: $primary-btn;
+    }
+  }
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight,
+.p-datepicker table td > span.p-highlight {
+  background: rgba($primary-btn, 0.12);
+  color: $primary;
+}
+
+.p-datepicker {
+  font-family: $font-primary;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba($primary, 0.25);
+  border-radius: 8px;
+}

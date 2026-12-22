@@ -1,0 +1,7 @@
+@use 'variables' as *;
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}

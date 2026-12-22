@@ -1,0 +1,31 @@
+<div class="dashboard" @staggerIn>
+  <!-- Summary cards -->
+  <div class="row g-3 g-xxl-4">
+    <div class="col-12 col-sm-6 col-xl-3 anim-item" *ngFor="let stat of stats">
+      <app-stat-card [stat]="stat"></app-stat-card>
+    </div>
+  </div>
+
+  <!-- Filters: PrimeNG date pickers + dropdowns -->
+  <div class="anim-item">
+    <app-filter-bar
+      [categories]="categories"
+      [services]="services"
+      (search)="onFilter($event)"></app-filter-bar>
+  </div>
+
+  <!-- Charts -->
+  <div class="row g-3 g-xxl-4">
+    <div class="col-12 col-xl-8 anim-item">
+      <app-analytics-chart [data]="analytics"></app-analytics-chart>
+    </div>
+    <div class="col-12 col-md-8 offset-md-2 offset-xl-0 col-xl-4 anim-item">
+      <app-revenue-chart [data]="revenue"></app-revenue-chart>
+    </div>
+  </div>
+
+  <!-- Transactions -->
+  <div class="anim-item">
+    <app-transaction-table [transactions]="transactions$ | async"></app-transaction-table>
+  </div>
+</div>

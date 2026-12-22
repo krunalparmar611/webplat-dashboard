@@ -1,0 +1,39 @@
+<section class="chart-card">
+  <header class="chart-card__head">
+    <h2 class="chart-card__title">Analytics</h2>
+
+    <div class="chart-card__tools">
+      <ul class="legend">
+        <li><span class="dot" [style.background]="incomeColor"></span>Income</li>
+        <li><span class="dot" [style.background]="outcomeColor"></span>Outcome</li>
+      </ul>
+
+      <div class="filter-control period">
+        <p-dropdown
+          [options]="periods"
+          [(ngModel)]="selectedPeriod"
+          optionLabel="label"
+          optionValue="value"
+          (onChange)="onPeriodChange()"
+          appendTo="body"></p-dropdown>
+      </div>
+    </div>
+  </header>
+
+  <div class="chart-scroll">
+    <div [style.min-width.px]="chartMinWidth">
+      <apx-chart
+        [series]="series"
+        [chart]="chart"
+        [plotOptions]="plotOptions"
+        [dataLabels]="dataLabels"
+        [legend]="legend"
+        [fill]="fill"
+        [states]="states"
+        [grid]="grid"
+        [xaxis]="xaxis"
+        [yaxis]="yaxis"
+        [tooltip]="tooltip"></apx-chart>
+    </div>
+  </div>
+</section>

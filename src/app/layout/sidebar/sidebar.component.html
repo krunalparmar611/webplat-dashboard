@@ -1,0 +1,80 @@
+<aside class="sidebar" [class.collapsed]="!open" [class.mobile-open]="open">
+  <!-- Brand -->
+  <div class="sidebar__brand">
+    <span class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="40" height="40">
+        <circle cx="20" cy="20" r="20" fill="currentColor" />
+        <g fill="#fff">
+          <circle cx="20" cy="12.5" r="4.5" />
+          <circle cx="20" cy="27.5" r="4.5" />
+          <circle cx="12.5" cy="20" r="4.5" />
+          <circle cx="27.5" cy="20" r="4.5" />
+        </g>
+      </svg>
+    </span>
+    <span class="logo-text">Logoipsum</span>
+  </div>
+
+  <!-- Toggle (sits on the sidebar edge, like the Figma circle button) -->
+  <button
+    type="button"
+    class="sidebar__toggle"
+    (click)="toggle.emit()"
+    [attr.aria-label]="open ? 'Collapse sidebar' : 'Expand sidebar'"
+    [attr.aria-expanded]="open">
+    <i class="pi" [ngClass]="open ? 'pi-angle-left' : 'pi-angle-right'"></i>
+  </button>
+
+  <!-- Navigation -->
+  <nav class="sidebar__nav">
+    <ul class="menu">
+      <li *ngFor="let item of primaryNav">
+        <a
+          href="javascript:void(0)"
+          class="menu__item"
+          [class.active]="activeItem === item.label"
+          [title]="item.label"
+          (click)="select(item)">
+          <i [class]="item.icon"></i>
+          <span class="menu__label">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+
+    <hr class="sidebar__divider" />
+
+    <ul class="menu">
+      <li *ngFor="let item of secondaryNav">
+        <a
+          href="javascript:void(0)"
+          class="menu__item"
+          [class.active]="activeItem === item.label"
+          [title]="item.label"
+          (click)="select(item)">
+          <i [class]="item.icon"></i>
+          <span class="menu__label">{{ item.label }}</span>
+        </a>
+      </li>
+      <li>
+        <label class="menu__item menu__item--switch" title="Dark Mode">
+          <i class="pi pi-moon"></i>
+          <span class="menu__label">Dark Mode</span>
+          <input type="checkbox" class="switch" [checked]="darkMode" (change)="onDarkModeToggle($event)" />
+        </label>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Profile -->
+  <div class="sidebar__profile">
+    <span class="avatar"><i class="pi pi-image"></i></span>
+    <div class="profile__info">
+      <span class="profile__name">Ismail bin mail</span>
+      <span class="profile__role">UI Designer</span>
+    </div>
+    <i class="pi pi-angle-down profile__caret"></i>
+  </div>
+</aside>
+
+<!-- Backdrop for the mobile drawer -->
+<div class="sidebar-backdrop" *ngIf="isMobile && open" (click)="toggle.emit()"></div>

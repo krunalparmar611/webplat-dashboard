@@ -1,0 +1,74 @@
+// Design tokens taken from the Figma file "webplat"
+// ------------------------------------------------------------------
+
+// Brand
+$primary: #5031cb;          // active menu text, income bars, logo
+$primary-btn: #6d4eed;      // Search button, donut highlight
+$primary-soft: #e3defb;     // outcome bars
+$lavender-bg: #f2eeff;      // app background / sidebar panel
+
+// Neutrals
+$white: #ffffff;
+$text-dark: #25282c;
+$text-title: #001733;
+$text-muted: #77797c;
+$text-input: #051947;
+$placeholder: rgba(43, 48, 52, 0.4);
+$menu-item-bg: #f1f3f4;
+$search-bg: #f0f0f0;
+$border: #dddddd;
+$input-border: rgba(213, 213, 213, 0.6);
+$row-stripe: #edeefc;
+
+// Status / trend
+$success: #00ae4e;
+$success-bg: #e5fff1;
+$danger: #f83c3f;
+$danger-bg: #ffeeee;
+
+// Stat card icon tones
+$tones: (
+  "orange": (#fff2e5, #ff8a00),
+  "pink": (#ffdff6, #d63cb5),
+  "green": (#ddffe7, #17b55d),
+  "red": (#ffebea, #f04438)
+);
+
+// Donut chart
+$donut-1: #6d4eed;
+$donut-2: #cabefc;
+$donut-3: #e7e1ff;
+$donut-4: #f1edff;
+
+// Status badges (text colour; background uses the same colour at low opacity)
+$status-colors: (
+  progress: #8a5ce0,
+  complete: #29a84a,
+  pending: #3d8fe6,
+  approved: #c79f00,
+  rejected: rgba(0, 0, 0, 0.45)
+);
+
+// Typography
+$font-primary: 'Poppins', sans-serif;
+$font-table: 'Inter', sans-serif;
+
+// Radius / spacing
+$radius-card: 14px;
+$radius-lg: 21px;
+$radius-input: 4px;
+$radius-menu: 8px;
+$gap: 24px;
+
+// Layout
+$sidebar-width: 308px;
+$sidebar-collapsed: 96px;
+
+// Breakpoints (Bootstrap 5 aligned)
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+
+// Motion
+$ease: cubic-bezier(0.4, 0, 0.2, 1);
+$transition: 0.3s $ease;

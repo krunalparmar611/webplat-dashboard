@@ -1,0 +1,47 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--app-bg);
+}
+
+.app-main {
+  min-height: 100vh;
+  margin-left: $sidebar-width;
+  background: var(--surface);
+  border-radius: 32px 0 0 32px;
+  transition: margin-left $transition, background-color $transition;
+
+  &__inner {
+    max-width: 1440px;
+    padding: 28px 30px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+  }
+}
+
+@include media-up($bp-lg) {
+  .sidebar-collapsed .app-main {
+    margin-left: $sidebar-collapsed;
+  }
+}
+
+@include media-down($bp-lg) {
+  .app-main {
+    margin-left: 0;
+    border-radius: 0;
+
+    &__inner {
+      padding: 20px 20px 32px;
+    }
+  }
+}
+
+@include media-down($bp-md) {
+  .app-main__inner {
+    padding: 16px 14px 28px;
+    gap: 18px;
+  }
+}

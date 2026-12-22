@@ -1,0 +1,75 @@
+<form class="filter-bar row g-3 align-items-center" (ngSubmit)="onSearch()">
+  <!-- From date -->
+  <div class="col-12 col-sm-6 col-xl">
+    <div class="filter-control date-field">
+      <label for="fromDate">From:</label>
+      <p-calendar
+        inputId="fromDate"
+        name="fromDate"
+        [(ngModel)]="fromDate"
+        dateFormat="d/m/yy"
+        [showIcon]="true"
+        icon="pi pi-calendar"
+        [maxDate]="toDate!"
+        [readonlyInput]="true"
+        appendTo="body"
+        placeholder="dd/mm/yyyy"></p-calendar>
+    </div>
+  </div>
+
+  <!-- To date -->
+  <div class="col-12 col-sm-6 col-xl">
+    <div class="filter-control date-field">
+      <label for="toDate">To:</label>
+      <p-calendar
+        inputId="toDate"
+        name="toDate"
+        [(ngModel)]="toDate"
+        dateFormat="d/m/yy"
+        [showIcon]="true"
+        icon="pi pi-calendar"
+        [minDate]="fromDate!"
+        [readonlyInput]="true"
+        appendTo="body"
+        placeholder="dd/mm/yyyy"></p-calendar>
+    </div>
+  </div>
+
+  <!-- Category dropdown -->
+  <div class="col-12 col-sm-6 col-xl">
+    <div class="filter-control">
+      <p-dropdown
+        name="category"
+        [options]="categories"
+        [(ngModel)]="selectedCategory"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select Category"
+        [showClear]="true"
+        appendTo="body"></p-dropdown>
+    </div>
+  </div>
+
+  <!-- Service dropdown -->
+  <div class="col-12 col-sm-6 col-xl">
+    <div class="filter-control">
+      <p-dropdown
+        name="service"
+        [options]="services"
+        [(ngModel)]="selectedService"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Select Service"
+        [showClear]="true"
+        appendTo="body"></p-dropdown>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="col-12 col-xl-auto d-flex gap-2">
+    <button type="submit" class="btn-search flex-grow-1">Search</button>
+    <button type="button" class="btn-reset" (click)="reset()" title="Reset filters" aria-label="Reset filters">
+      <i class="pi pi-refresh"></i>
+    </button>
+  </div>
+</form>
